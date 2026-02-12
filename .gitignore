@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+aws/node_modules/
+.env
+.env.local
+.DS_Store
+aws/lambda.zip
+.vercel
