@@ -6,4 +6,6 @@ aws/node_modules/
 .env.local
 .DS_Store
 aws/lambda.zip
+aws/reseed.mjs
 .vercel
+*.jpeg
