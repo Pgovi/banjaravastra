@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fdf6f0"/>
+      <stop offset="100%" style="stop-color:#f5ebe0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B1A4A"/>
+      <stop offset="100%" style="stop-color:#6B1238"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#D4A574"/>
+      <stop offset="100%" style="stop-color:#C49660"/>
+    </linearGradient>
+    <clipPath id="imgClip">
+      <rect x="90" y="200" width="900" height="580" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+
+  <!-- Decorative border -->
+  <rect x="30" y="30" width="1020" height="1020" rx="12" fill="none" stroke="#D4A574" stroke-width="1.5" opacity="0.3"/>
+  <rect x="40" y="40" width="1000" height="1000" rx="10" fill="none" stroke="#D4A574" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- Top section: Brand + Badge -->
+  <text x="540" y="90" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="18" font-weight="400" fill="#D4A574" letter-spacing="6">BANJARAVASTRA</text>
+  <line x1="380" y1="100" x2="700" y2="100" stroke="#D4A574" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- Best Seller Badge -->
+  <rect x="420" y="120" width="240" height="36" rx="18" fill="url(#accent)"/>
+  <text x="540" y="144" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#fdf6f0" letter-spacing="3">BEST SELLER</text>
+
+  <!-- Mirror work decorative dots along top -->
+  <circle cx="120" cy="90" r="4" fill="#D4A574" opacity="0.4"/>
+  <circle cx="140" cy="90" r="3" fill="#D4A574" opacity="0.3"/>
+  <circle cx="160" cy="90" r="4" fill="#D4A574" opacity="0.4"/>
+  <circle cx="920" cy="90" r="4" fill="#D4A574" opacity="0.4"/>
+  <circle cx="940" cy="90" r="3" fill="#D4A574" opacity="0.3"/>
+  <circle cx="960" cy="90" r="4" fill="#D4A574" opacity="0.4"/>
+
+  <!-- Product image placeholder area -->
+  <rect x="90" y="200" width="900" height="580" rx="20" fill="#e8ddd4"/>
+  <text x="540" y="470" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="32" fill="#8B1A4A" opacity="0.6">Gormati Lehenga</text>
+  <text x="540" y="510" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="18" fill="#8B1A4A" opacity="0.4">[ Add your product photo here ]</text>
+
+  <!-- Decorative corner mirrors on image area -->
+  <circle cx="110" cy="220" r="6" fill="#D4A574" opacity="0.5"/>
+  <circle cx="970" cy="220" r="6" fill="#D4A574" opacity="0.5"/>
+  <circle cx="110" cy="760" r="6" fill="#D4A574" opacity="0.5"/>
+  <circle cx="970" cy="760" r="6" fill="#D4A574" opacity="0.5"/>
+
+  <!-- Product name -->
+  <text x="540" y="840" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="38" font-weight="700" fill="#1a1110" letter-spacing="-0.5">Gormati Lehenga</text>
+  <text x="540" y="878" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="24" font-weight="400" fill="#5c4a42">Mirror Work Bridal Set</text>
+
+  <!-- Price section -->
+  <text x="440" y="930" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="22" fill="#a89080" text-decoration="line-through">&#x20B9;12,999</text>
+  <text x="580" y="932" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="36" font-weight="800" fill="#8B1A4A">&#x20B9;8,999</text>
+  <rect x="650" y="910" width="80" height="30" rx="15" fill="#8B1A4A" opacity="0.12"/>
+  <text x="690" y="931" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#8B1A4A">31% OFF</text>
+
+  <!-- Rating stars -->
+  <text x="420" y="970" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="20" fill="#D4A574">&#9733;&#9733;&#9733;&#9733;&#9733;</text>
+  <text x="520" y="970" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="16" fill="#5c4a42">4.9</text>
+  <text x="600" y="970" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="14" fill="#a89080">(2,450 reviews)</text>
+
+  <!-- Bottom CTA -->
+  <rect x="370" y="990" width="340" height="44" rx="22" fill="url(#accent)"/>
+  <text x="540" y="1018" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="16" font-weight="700" fill="#fdf6f0" letter-spacing="2">SHOP NOW</text>
+
+  <!-- Decorative Banjara triangles bottom corners -->
+  <path d="M60 1000 L80 1030 L100 1000" fill="none" stroke="#D4A574" stroke-width="1.2" opacity="0.3"/>
+  <path d="M65 1000 L80 1022 L95 1000" fill="none" stroke="#D4A574" stroke-width="0.8" opacity="0.2"/>
+  <path d="M980 1000 L1000 1030 L1020 1000" fill="none" stroke="#D4A574" stroke-width="1.2" opacity="0.3"/>
+  <path d="M985 1000 L1000 1022 L1015 1000" fill="none" stroke="#D4A574" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- Mirror dots bottom -->
+  <circle cx="200" cy="1050" r="3" fill="#D4A574" opacity="0.3"/>
+  <circle cx="220" cy="1050" r="4" fill="#D4A574" opacity="0.4"/>
+  <circle cx="240" cy="1050" r="3" fill="#D4A574" opacity="0.3"/>
+  <circle cx="840" cy="1050" r="3" fill="#D4A574" opacity="0.3"/>
+  <circle cx="860" cy="1050" r="4" fill="#D4A574" opacity="0.4"/>
+  <circle cx="880" cy="1050" r="3" fill="#D4A574" opacity="0.3"/>
+</svg>

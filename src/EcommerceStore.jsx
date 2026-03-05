@@ -3,26 +3,26 @@ import { useState, useRef, useEffect } from "react";
 const API = "https://b08yraa9t2.execute-api.ap-south-1.amazonaws.com";
 
 const MOCK_PRODUCTS = [
-  { productId: "1", name: "Banjara Mirror Work Chaniya Choli", category: "Chaniya Choli", price: 3999, originalPrice: 6999, badge: "Bestseller", image: "/images/products/1.jpg", rating: 4.8, reviews: 124, stock: 12, description: "Stunning handcrafted Chaniya Choli featuring traditional Banjara mirror work (abhla bharat) with vibrant thread embroidery. Each piece is unique, crafted by artisan families from Sandur, Karnataka." },
-  { productId: "2", name: "Traditional Banjara Embroidered Lehenga", category: "Lehenga", price: 7499, originalPrice: 11999, badge: "New", image: "/images/products/2.jpg", rating: 4.9, reviews: 87, stock: 8, description: "Exquisite Banjara lehenga with dense hand-embroidery, cowrie shell accents, and coin work along the border. Made with premium cotton fabric in deep traditional colours." },
-  { productId: "3", name: "Banjara Kutch Work Dupatta", category: "Dupatta", price: 1299, originalPrice: 2499, badge: "Trending", image: "/images/products/3.jpg", rating: 4.7, reviews: 203, stock: 25, description: "Lightweight cotton dupatta adorned with traditional Banjara Kutch embroidery, mirror work, and hand-stitched geometric patterns. Perfect for adding ethnic flair to any outfit." },
-  { productId: "4", name: "Tribal Mirror Work Blouse", category: "Blouse", price: 2999, originalPrice: 4499, badge: "", image: "/images/products/4.jpg", rating: 4.6, reviews: 156, stock: 18, description: "Handcrafted tribal blouse with intricate Banjara mirror work and colourful thread embroidery. Features a comfortable cotton lining and adjustable tie-back." },
-  { productId: "5", name: "Banjara Embroidered Saree", category: "Saree", price: 5999, originalPrice: 8999, badge: "Bestseller", image: "/images/products/5.jpg", rating: 4.9, reviews: 312, stock: 6, description: "Premium handwoven saree with authentic Banjara embroidery along the pallu and border. Features mirror work, beadwork, and traditional motifs passed down through generations." },
-  { productId: "6", name: "Lambani Coin Work Ghagra", category: "Ghagra", price: 4999, originalPrice: 7499, badge: "New", image: "/images/products/6.jpg", rating: 4.7, reviews: 68, stock: 10, description: "Traditional Lambani ghagra (skirt) with vintage coin embellishments, dense chain-stitch embroidery, and glass bead accents. A statement piece celebrating nomadic Banjara heritage." },
-  { productId: "7", name: "Banjara Patchwork Jacket", category: "Jacket", price: 2999, originalPrice: 4999, badge: "Trending", image: "/images/products/7.jpg", rating: 4.5, reviews: 91, stock: 15, description: "Vibrant patchwork jacket featuring Banjara embroidery techniques — cross-stitch, herringbone, and mirror work. Perfect layering piece for a bold ethnic look." },
-  { productId: "8", name: "Sandur Artisan Bridal Lehenga Set", category: "Lehenga", price: 13999, originalPrice: 21999, badge: "Bestseller", image: "/images/products/8.jpg", rating: 5.0, reviews: 45, stock: 3, description: "Luxurious bridal lehenga set with elaborate Banjara embroidery covering the entire fabric. Includes lehenga, choli, and dupatta — each piece handcrafted over 3 weeks by master artisans from Sandur." },
-  { productId: "9", name: "Banjara Cowrie Shell Clutch Bag", category: "Bags", price: 1199, originalPrice: 1999, badge: "", image: "/images/products/9.jpg", rating: 4.4, reviews: 178, stock: 30, description: "Handmade clutch bag decorated with cowrie shells, glass beads, and Banjara mirror work. Features a cotton lining and secure zip closure." },
-  { productId: "10", name: "Traditional Banjara Odhni (Veil)", category: "Dupatta", price: 2499, originalPrice: 3999, badge: "New", image: "/images/products/10.jpg", rating: 4.8, reviews: 64, stock: 14, description: "The Odhni is a traditional Banjara head veil worn during ceremonies. This piece features dense mirror work, vibrant thread embroidery, and coin tassels along the edges." },
-  { productId: "11", name: "Banjara Beadwork Choker Necklace", category: "Jewelry", price: 749, originalPrice: 0, badge: "Trending", image: "/images/products/11.jpg", rating: 4.6, reviews: 221, stock: 40, description: "Handcrafted choker necklace using traditional Banjara beadwork techniques. Features colourful glass beads, tiny mirrors, and an adjustable thread closure." },
-  { productId: "12", name: "Gormati Silk Chaniya Choli Set", category: "Chaniya Choli", price: 8999, originalPrice: 13999, badge: "", image: "/images/products/12.jpg", rating: 4.9, reviews: 53, stock: 5, description: "Premium silk Chaniya Choli set with Gormati-style embroidery. The set includes a flared chaniya, fitted choli, and matching dupatta — all with hand-stitched Banjara motifs." },
-  { productId: "13", name: "Banjara Tribal Embroidered Tote Bag", category: "Bags", price: 1799, originalPrice: 2999, badge: "New", image: "/images/products/13.jpg", rating: 4.5, reviews: 89, stock: 22, description: "Spacious tote bag with authentic Banjara patchwork and mirror embellishments. Sturdy cotton canvas with interior pocket and reinforced handles. Perfect for everyday ethnic style." },
-  { productId: "14", name: "Banjara Mirror Work Statement Earrings", category: "Jewelry", price: 599, originalPrice: 999, badge: "Trending", image: "/images/products/14.jpg", rating: 4.7, reviews: 342, stock: 50, description: "Handmade tribal earrings featuring tiny Banjara mirrors set in oxidised silver-tone metal. Lightweight yet striking, with traditional coin dangles and thread tassels." },
-  { productId: "15", name: "Banjara Fusion Kurti", category: "Fusion Wear", price: 1999, originalPrice: 3499, badge: "Bestseller", image: "/images/products/15.jpg", rating: 4.8, reviews: 167, stock: 20, description: "Contemporary A-line kurti with a traditional Banjara mirror work yoke and embroidered hemline. Soft cotton fabric in a flattering cut — perfect for office or casual outings." },
-  { productId: "16", name: "Lambani Hand-Embroidered Wall Hanging", category: "Home Decor", price: 3499, originalPrice: 5499, badge: "New", image: "/images/products/16.jpg", rating: 4.9, reviews: 41, stock: 8, description: "Stunning Banjara textile wall hanging featuring dense mirror work, cowrie shells, and vibrant geometric embroidery. Hand-stitched by tribal artisans — a museum-quality centrepiece for any room." },
+  { productId: "1", name: "Banjara Mirror Work Chaniya Choli", category: "Chaniya Choli", price: 2499, originalPrice: 3999, badge: "Bestseller", image: "/images/products/1.jpg", rating: 4.8, reviews: 124, stock: 12, description: "Stunning handcrafted Chaniya Choli featuring traditional Banjara mirror work (abhla bharat) with vibrant thread embroidery. Each piece is unique, crafted by artisan families from Sandur, Karnataka." },
+  { productId: "2", name: "Traditional Banjara Embroidered Lehenga", category: "Lehenga", price: 3999, originalPrice: 5999, badge: "New", image: "/images/products/2.jpg", rating: 4.9, reviews: 87, stock: 8, description: "Exquisite Banjara lehenga with dense hand-embroidery, cowrie shell accents, and coin work along the border. Made with premium cotton fabric in deep traditional colours." },
+  { productId: "3", name: "Banjara Kutch Work Dupatta", category: "Dupatta", price: 899, originalPrice: 1499, badge: "Trending", image: "/images/products/3.jpg", rating: 4.7, reviews: 203, stock: 25, description: "Lightweight cotton dupatta adorned with traditional Banjara Kutch embroidery, mirror work, and hand-stitched geometric patterns. Perfect for adding ethnic flair to any outfit." },
+  { productId: "4", name: "Tribal Mirror Work Blouse", category: "Blouse", price: 1299, originalPrice: 2299, badge: "", image: "/images/products/4.jpg", rating: 4.6, reviews: 156, stock: 18, description: "Handcrafted tribal blouse with intricate Banjara mirror work and colourful thread embroidery. Features a comfortable cotton lining and adjustable tie-back." },
+  { productId: "5", name: "Banjara Embroidered Saree", category: "Saree", price: 4499, originalPrice: 6999, badge: "Bestseller", image: "/images/products/5.jpg", rating: 4.9, reviews: 312, stock: 6, description: "Premium handwoven saree with authentic Banjara embroidery along the pallu and border. Features mirror work, beadwork, and traditional motifs passed down through generations." },
+  { productId: "6", name: "Lambani Coin Work Ghagra", category: "Ghagra", price: 1499, originalPrice: 2499, badge: "New", image: "/images/products/6.jpg", rating: 4.7, reviews: 68, stock: 10, description: "Traditional Lambani ghagra (skirt) with vintage coin embellishments, dense chain-stitch embroidery, and glass bead accents. A statement piece celebrating nomadic Banjara heritage." },
+  { productId: "7", name: "Banjara Patchwork Jacket", category: "Jacket", price: 1499, originalPrice: 2499, badge: "Trending", image: "/images/products/7.jpg", rating: 4.5, reviews: 91, stock: 15, description: "Vibrant patchwork jacket featuring Banjara embroidery techniques — cross-stitch, herringbone, and mirror work. Perfect layering piece for a bold ethnic look." },
+  { productId: "8", name: "Sandur Artisan Bridal Lehenga Set", category: "Lehenga", price: 8999, originalPrice: 14999, badge: "Bestseller", image: "/images/products/8.jpg", rating: 5.0, reviews: 45, stock: 3, description: "Luxurious bridal lehenga set with elaborate Banjara embroidery covering the entire fabric. Includes lehenga, choli, and dupatta — each piece handcrafted over 3 weeks by master artisans from Sandur." },
+  { productId: "9", name: "Banjara Cowrie Shell Clutch Bag", category: "Bags", price: 699, originalPrice: 1199, badge: "", image: "/images/products/9.jpg", rating: 4.4, reviews: 178, stock: 30, description: "Handmade clutch bag decorated with cowrie shells, glass beads, and Banjara mirror work. Features a cotton lining and secure zip closure." },
+  { productId: "10", name: "Traditional Banjara Odhni (Veil)", category: "Dupatta", price: 1299, originalPrice: 2299, badge: "New", image: "/images/products/10.jpg", rating: 4.8, reviews: 64, stock: 14, description: "The Odhni is a traditional Banjara head veil worn during ceremonies. This piece features dense mirror work, vibrant thread embroidery, and coin tassels along the edges." },
+  { productId: "11", name: "Banjara Beadwork Choker Necklace", category: "Jewelry", price: 549, originalPrice: 0, badge: "Trending", image: "/images/products/11.jpg", rating: 4.6, reviews: 221, stock: 40, description: "Handcrafted choker necklace using traditional Banjara beadwork techniques. Features colourful glass beads, tiny mirrors, and an adjustable thread closure." },
+  { productId: "12", name: "Gormati Silk Chaniya Choli Set", category: "Chaniya Choli", price: 4999, originalPrice: 7999, badge: "", image: "/images/products/12.jpg", rating: 4.9, reviews: 53, stock: 5, description: "Premium silk Chaniya Choli set with Gormati-style embroidery. The set includes a flared chaniya, fitted choli, and matching dupatta — all with hand-stitched Banjara motifs." },
+  { productId: "13", name: "Banjara Tribal Embroidered Tote Bag", category: "Bags", price: 1499, originalPrice: 2499, badge: "New", image: "/images/products/13.jpg", rating: 4.5, reviews: 89, stock: 22, description: "Spacious tote bag with authentic Banjara patchwork and mirror embellishments. Sturdy cotton canvas with interior pocket and reinforced handles. Perfect for everyday ethnic style." },
+  { productId: "14", name: "Banjara Mirror Work Statement Earrings", category: "Jewelry", price: 399, originalPrice: 699, badge: "Trending", image: "/images/products/14.jpg", rating: 4.7, reviews: 342, stock: 50, description: "Handmade tribal earrings featuring tiny Banjara mirrors set in oxidised silver-tone metal. Lightweight yet striking, with traditional coin dangles and thread tassels." },
+  { productId: "15", name: "Banjara Fusion Kurti", category: "Fusion Wear", price: 1199, originalPrice: 1999, badge: "Bestseller", image: "/images/products/15.jpg", rating: 4.8, reviews: 167, stock: 20, description: "Contemporary A-line kurti with a traditional Banjara mirror work yoke and embroidered hemline. Soft cotton fabric in a flattering cut — perfect for office or casual outings." },
+  { productId: "16", name: "Lambani Hand-Embroidered Wall Hanging", category: "Home Decor", price: 1799, originalPrice: 2999, badge: "New", image: "/images/products/16.jpg", rating: 4.9, reviews: 41, stock: 8, description: "Stunning Banjara textile wall hanging featuring dense mirror work, cowrie shells, and vibrant geometric embroidery. Hand-stitched by tribal artisans — a museum-quality centrepiece for any room." },
   { productId: "17", name: "Banjara Coin Anklet Pair", category: "Jewelry", price: 899, originalPrice: 0, badge: "", image: "/images/products/17.jpg", rating: 4.3, reviews: 198, stock: 35, description: "Traditional Banjara anklets with dangling vintage-style coins and glass beads. Adjustable chain length fits all sizes. Produces the distinctive musical jingle of tribal jewelry." },
-  { productId: "18", name: "Banjara Embroidered Laptop Sleeve", category: "Bags", price: 1599, originalPrice: 2499, badge: "Trending", image: "/images/products/18.jpg", rating: 4.6, reviews: 74, stock: 18, description: "Protect your laptop in style with this padded sleeve featuring Banjara patchwork embroidery. Fits up to 14-inch laptops. Zip closure with soft inner lining and front pocket." },
-  { productId: "19", name: "Banjara Silk Stole with Tassels", category: "Dupatta", price: 2299, originalPrice: 3499, badge: "", image: "/images/products/19.jpg", rating: 4.7, reviews: 113, stock: 16, description: "Luxurious silk stole with hand-embroidered Banjara motifs along the borders. Features mirror work accents and colourful thread tassels. Versatile as a scarf, dupatta, or shawl." },
-  { productId: "20", name: "Banjara Heritage Cushion Cover Set (2 pcs)", category: "Home Decor", price: 2199, originalPrice: 3499, badge: "Hot", image: "/images/products/20.jpg", rating: 4.8, reviews: 96, stock: 12, description: "Set of 2 vibrant cushion covers with authentic Banjara embroidery, mirror work, and coin embellishments. 16×16 inches with zip closure. Transform your living space with tribal artistry." },
+  { productId: "18", name: "Banjara Embroidered Laptop Sleeve", category: "Bags", price: 899, originalPrice: 1499, badge: "Trending", image: "/images/products/18.jpg", rating: 4.6, reviews: 74, stock: 18, description: "Protect your laptop in style with this padded sleeve featuring Banjara patchwork embroidery. Fits up to 14-inch laptops. Zip closure with soft inner lining and front pocket." },
+  { productId: "19", name: "Banjara Silk Stole with Tassels", category: "Dupatta", price: 2499, originalPrice: 3999, badge: "", image: "/images/products/19.jpg", rating: 4.7, reviews: 113, stock: 16, description: "Luxurious silk stole with hand-embroidered Banjara motifs along the borders. Features mirror work accents and colourful thread tassels. Versatile as a scarf, dupatta, or shawl." },
+  { productId: "20", name: "Banjara Heritage Cushion Cover Set (2 pcs)", category: "Home Decor", price: 1399, originalPrice: 2299, badge: "Hot", image: "/images/products/20.jpg", rating: 4.8, reviews: 96, stock: 12, description: "Set of 2 vibrant cushion covers with authentic Banjara embroidery, mirror work, and coin embellishments. 16×16 inches with zip closure. Transform your living space with tribal artistry." },
 ];
 
 const CRAFT_STEPS = [
@@ -306,7 +306,7 @@ export default function EcommerceStore() {
   /* Email capture popup — show after 8s on first visit */
   useEffect(() => {
     if (!localStorage.getItem("bv_email_dismissed")) {
-      const t = setTimeout(() => setEmailPopup(true), 8000);
+      const t = setTimeout(() => setEmailPopup(true), 45000);
       return () => clearTimeout(t);
     }
   }, []);
@@ -371,12 +371,12 @@ export default function EcommerceStore() {
     setCouponError("");
     const code = couponCode.trim().toUpperCase();
     if (code === "BANJARA20") {
-      if (cartSubtotal >= 5000) {
+      if (cartSubtotal >= 3000) {
         setAppliedCoupon({ code: "BANJARA20", percent: 20 });
         setCouponError("");
         showNotification("Coupon BANJARA20 applied — 20% OFF!");
       } else {
-        setCouponError("Min. order ₹5,000 for this code");
+        setCouponError("Min. order ₹3,000 for this code");
       }
     } else {
       setCouponError("Invalid coupon code");
@@ -507,7 +507,7 @@ export default function EcommerceStore() {
         }}>
           <p className="announce-text" style={{ fontSize: "13px", color: t2 }}>
             <span style={{ fontWeight: 700, color: t1 }}>FESTIVAL SALE</span>
-            {" "}&mdash; Flat 20% OFF on orders above ₹5,000{" "}
+            {" "}&mdash; Flat 20% OFF on orders above ₹3,000{" "}
             <span className="announce-code" style={{
               fontFamily: mono, fontSize: "12px", background: "rgba(0,0,0,0.05)",
               border: `1px solid ${border}`, padding: "3px 10px", borderRadius: "6px",
@@ -1050,32 +1050,53 @@ export default function EcommerceStore() {
           <div style={{ maxWidth: "1280px", margin: "0 auto", textAlign: "center" }}>
             <p style={{ fontSize: "12px", color: gold, fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", marginBottom: "8px" }}>Follow Us</p>
             <h3 style={{ fontSize: "clamp(20px, 3vw, 28px)", fontWeight: 800, letterSpacing: "-0.5px", marginBottom: "8px" }}>
-              @banjaravastra on Instagram
+              <a href="https://www.instagram.com/banjaravastra/" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>
+                @banjaravastra
+              </a>{" "}on Instagram
             </h3>
             <p style={{ fontSize: "13px", color: t2, marginBottom: "24px" }}>See our latest creations and behind-the-scenes from the artisan collective</p>
             <div className="insta-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "8px" }}>
               {products.slice(0, 6).map((p, i) => (
-                <a key={i} href="https://instagram.com/banjaravastra" target="_blank" rel="noopener noreferrer" style={{
+                <a key={i} href="https://www.instagram.com/banjaravastra/" target="_blank" rel="noopener noreferrer" style={{
                   aspectRatio: "1", borderRadius: "10px", overflow: "hidden", position: "relative",
                   background: "#f8f0e8", display: "flex", alignItems: "center", justifyContent: "center",
                   cursor: "pointer",
                 }}>
-                  <img src={p.image} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s" }}
+                  <img src={p.image} alt={p.name + " — BanjaraVastra"} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s" }}
                     onMouseEnter={(e) => (e.target.style.transform = "scale(1.08)")}
                     onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
                   />
                   <div style={{
                     position: "absolute", inset: 0, background: "rgba(0,0,0,0)", transition: "background 0.3s",
-                    display: "flex", alignItems: "center", justifyContent: "center",
+                    display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: "6px",
+                    pointerEvents: "none",
                   }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(0,0,0,0.3)"; e.currentTarget.querySelector("span").style.opacity = "1"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(0,0,0,0)"; e.currentTarget.querySelector("span").style.opacity = "0"; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(0,0,0,0.4)"; Array.from(e.currentTarget.children).forEach(c => c.style.opacity = "1"); }}
+                    onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(0,0,0,0)"; Array.from(e.currentTarget.children).forEach(c => c.style.opacity = "0"); }}
                   >
                     <span style={{ color: "#fff", opacity: 0, transition: "opacity 0.3s" }}>{Icons.instagram}</span>
+                    <span style={{ color: "#fff", opacity: 0, transition: "opacity 0.3s", fontSize: "11px", fontWeight: 600 }}>View on Instagram</span>
                   </div>
                 </a>
               ))}
             </div>
+            <a
+              className="insta-follow-btn"
+              href="https://www.instagram.com/banjaravastra/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: "8px",
+                marginTop: "24px", padding: "12px 28px",
+                background: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)",
+                color: "#fff", borderRadius: "30px", fontSize: "14px", fontWeight: 600,
+                textDecoration: "none", transition: "transform 0.2s, box-shadow 0.2s",
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 4px 15px rgba(225,48,108,0.4)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+            >
+              {Icons.instagram} Follow @banjaravastra
+            </a>
           </div>
         </section>
 
@@ -1321,7 +1342,7 @@ export default function EcommerceStore() {
               </div>
 
               {/* Items */}
-              <div style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
+              <div className="cart-sidebar-inner" style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
                 {cart.length === 0 ? (
                   <div style={{ textAlign: "center", padding: "60px 0", color: t3 }}>
                     <p style={{ fontSize: "14px" }}>Your cart is empty</p>
@@ -1337,7 +1358,7 @@ export default function EcommerceStore() {
                         background: "#f8f0e8", flexShrink: 0, display: "flex",
                         alignItems: "center", justifyContent: "center",
                       }}>
-                        <img src={item.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "8px" }} />
+                        <img src={item.image} alt={item.name} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "8px" }} />
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p style={{ fontSize: "13px", fontWeight: 600, marginBottom: "4px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -1375,7 +1396,7 @@ export default function EcommerceStore() {
                 <div style={{ padding: "20px 24px", borderTop: `1px solid ${border}` }}>
                   {/* Free Shipping Progress */}
                   {(() => {
-                    const FREE_SHIP = 5000;
+                    const FREE_SHIP = 3000;
                     const remaining = FREE_SHIP - cartSubtotal;
                     const pct = Math.min(100, (cartSubtotal / FREE_SHIP) * 100);
                     return (
@@ -1670,7 +1691,7 @@ export default function EcommerceStore() {
               </div>
 
               {checkoutStep === 1 ? (
-                <div style={{ padding: "20px 24px" }}>
+                <div className="checkout-form-inner" style={{ padding: "20px 24px" }}>
                   {/* Name */}
                   {[
                     { key: "name", label: "Full Name *", placeholder: "Ramesh Kumar", type: "text" },
@@ -2296,7 +2317,7 @@ export default function EcommerceStore() {
           zIndex: 60, transition: "bottom 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
           boxShadow: "0 8px 32px rgba(0,0,0,0.1)", maxWidth: "320px", fontFamily: f,
         }}>
-          {socialProof.image && <img src={socialProof.image} alt="" style={{ width: "48px", height: "48px", borderRadius: "8px", objectFit: "cover" }} />}
+          {socialProof.image && <img src={socialProof.image} alt="Recent purchase" style={{ width: "48px", height: "48px", borderRadius: "8px", objectFit: "cover" }} />}
           <div>
             <p style={{ fontSize: "12px", color: t2, margin: 0, lineHeight: 1.4 }}>
               <strong style={{ color: t1 }}>{socialProof.buyer}</strong> from {socialProof.city}
@@ -2368,6 +2389,7 @@ export default function EcommerceStore() {
           .announce-text { font-size: 11px !important; }
           .testimonial-grid { grid-template-columns: 1fr !important; }
           .insta-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+          .insta-follow-btn { padding: 10px 22px !important; font-size: 13px !important; }
           .category-pills { flex-wrap: nowrap !important; overflow-x: auto !important; padding-bottom: 4px !important; -ms-overflow-style: none; scrollbar-width: none; }
           .category-pills::-webkit-scrollbar { display: none; }
           .category-pills button { flex-shrink: 0 !important; padding: 6px 12px !important; font-size: 12px !important; }
@@ -2379,6 +2401,8 @@ export default function EcommerceStore() {
           .craft-sheet-divider { margin: 0 16px !important; }
           .craft-sheet-steps { padding: 20px 16px 16px !important; }
           .craft-sheet-cta { padding: 8px 16px 24px !important; }
+          .cart-sidebar-inner { padding: 12px 16px !important; }
+          .checkout-form-inner { padding: 16px !important; }
         }
 
         @media (max-width: 480px) {
@@ -2389,6 +2413,9 @@ export default function EcommerceStore() {
           .modal-overlay { padding: 6px !important; }
           .modal-content > div:first-child { min-height: 160px !important; max-height: 200px !important; }
           .modal-info { padding: 12px !important; padding-bottom: 70px !important; }
+          .insta-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .insta-follow-btn { padding: 10px 18px !important; font-size: 12px !important; }
+          .footer-social { justify-content: center !important; }
         }
       `}</style>
     </>

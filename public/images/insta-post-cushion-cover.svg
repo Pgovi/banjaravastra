@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fdf6f0"/>
+      <stop offset="100%" style="stop-color:#f5ebe0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B1A4A"/>
+      <stop offset="100%" style="stop-color:#6B1238"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+
+  <!-- Decorative double border -->
+  <rect x="30" y="30" width="1020" height="1020" rx="12" fill="none" stroke="#D4A574" stroke-width="1.5" opacity="0.3"/>
+  <rect x="42" y="42" width="996" height="996" rx="10" fill="none" stroke="#D4A574" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- Top brand bar -->
+  <rect x="0" y="0" width="1080" height="70" fill="#8B1A4A"/>
+  <text x="540" y="45" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="18" font-weight="400" fill="#fdf6f0" letter-spacing="8">BANJARAVASTRA</text>
+
+  <!-- Mirror dots decorative row -->
+  <circle cx="100" cy="35" r="4" fill="#D4A574" opacity="0.5"/>
+  <circle cx="120" cy="35" r="3" fill="#D4A574" opacity="0.4"/>
+  <circle cx="140" cy="35" r="4" fill="#D4A574" opacity="0.5"/>
+  <circle cx="940" cy="35" r="4" fill="#D4A574" opacity="0.5"/>
+  <circle cx="960" cy="35" r="3" fill="#D4A574" opacity="0.4"/>
+  <circle cx="980" cy="35" r="4" fill="#D4A574" opacity="0.5"/>
+
+  <!-- NEW ARRIVAL badge -->
+  <rect x="420" y="90" width="240" height="36" rx="18" fill="#8B1A4A" opacity="0.1"/>
+  <text x="540" y="114" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="13" font-weight="700" fill="#8B1A4A" letter-spacing="3">NEW ARRIVAL</text>
+
+  <!-- Product image placeholder -->
+  <rect x="90" y="150" width="900" height="560" rx="20" fill="#e8ddd4"/>
+
+  <!-- Cushion illustration placeholder -->
+  <!-- Two cushion shapes -->
+  <rect x="280" y="280" width="220" height="200" rx="18" fill="#D4A574" opacity="0.25" transform="rotate(-8 390 380)"/>
+  <rect x="420" y="290" width="220" height="200" rx="18" fill="#8B1A4A" opacity="0.15" transform="rotate(5 530 390)"/>
+  <!-- Mirror dots on cushions -->
+  <circle cx="370" cy="350" r="8" fill="#D4A574" opacity="0.4"/>
+  <circle cx="400" cy="380" r="6" fill="#D4A574" opacity="0.35"/>
+  <circle cx="350" cy="400" r="7" fill="#D4A574" opacity="0.3"/>
+  <circle cx="390" cy="420" r="5" fill="#D4A574" opacity="0.35"/>
+  <circle cx="530" cy="360" r="8" fill="#D4A574" opacity="0.4"/>
+  <circle cx="560" cy="390" r="6" fill="#D4A574" opacity="0.35"/>
+  <circle cx="510" cy="410" r="7" fill="#D4A574" opacity="0.3"/>
+  <circle cx="550" cy="430" r="5" fill="#D4A574" opacity="0.35"/>
+  <!-- Decorative triangles on cushions -->
+  <path d="M360 330 L380 310 L400 330" fill="none" stroke="#8B1A4A" stroke-width="1.5" opacity="0.3"/>
+  <path d="M520 340 L540 320 L560 340" fill="none" stroke="#8B1A4A" stroke-width="1.5" opacity="0.3"/>
+
+  <text x="540" y="500" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="22" fill="#8B1A4A" opacity="0.5">[ Add your product photo here ]</text>
+
+  <!-- Corner mirrors on image -->
+  <circle cx="110" cy="170" r="6" fill="#D4A574" opacity="0.5"/>
+  <circle cx="970" cy="170" r="6" fill="#D4A574" opacity="0.5"/>
+  <circle cx="110" cy="690" r="6" fill="#D4A574" opacity="0.5"/>
+  <circle cx="970" cy="690" r="6" fill="#D4A574" opacity="0.5"/>
+
+  <!-- "Set of 2" pill -->
+  <rect x="470" y="725" width="140" height="32" rx="16" fill="#D4A574" opacity="0.2"/>
+  <text x="540" y="747" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="13" font-weight="600" fill="#8B1A4A">SET OF 2 PCS</text>
+
+  <!-- Product name -->
+  <text x="540" y="808" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="38" font-weight="700" fill="#1a1110" letter-spacing="-0.5">Banjara Heritage</text>
+  <text x="540" y="852" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-size="28" font-weight="400" fill="#5c4a42">Cushion Cover Set</text>
+
+  <!-- Divider line -->
+  <line x1="440" y1="875" x2="640" y2="875" stroke="#D4A574" stroke-width="1" opacity="0.5"/>
+
+  <!-- Price section -->
+  <text x="410" y="920" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="22" fill="#a89080" text-decoration="line-through">&#x20B9;2,500</text>
+  <text x="545" y="922" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="40" font-weight="800" fill="#8B1A4A">&#x20B9;1,499</text>
+  <rect x="640" y="898" width="85" height="32" rx="16" fill="#8B1A4A" opacity="0.12"/>
+  <text x="682" y="920" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="14" font-weight="700" fill="#8B1A4A">40% OFF</text>
+
+  <!-- Features row -->
+  <text x="270" y="968" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="13" fill="#5c4a42">&#9670; Hand Embroidered</text>
+  <text x="540" y="968" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="13" fill="#5c4a42">&#9670; Mirror Work</text>
+  <text x="810" y="968" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="13" fill="#5c4a42">&#9670; 100% Cotton</text>
+
+  <!-- Bottom CTA -->
+  <rect x="350" y="992" width="380" height="44" rx="22" fill="url(#accent)"/>
+  <text x="540" y="1020" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="16" font-weight="700" fill="#fdf6f0" letter-spacing="2">SHOP AT BANJARAVASTRA.IN</text>
+
+  <!-- Bottom decorative triangles -->
+  <path d="M60 1000 L80 1030 L100 1000" fill="none" stroke="#D4A574" stroke-width="1.2" opacity="0.3"/>
+  <path d="M980 1000 L1000 1030 L1020 1000" fill="none" stroke="#D4A574" stroke-width="1.2" opacity="0.3"/>
+</svg>
